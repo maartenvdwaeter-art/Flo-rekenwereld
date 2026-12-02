@@ -1,0 +1,68 @@
+FLO'S REKENWERELD — VERSIE 2 MET OUDERDASHBOARD
+
+Alles is bedoeld om gratis te gebruiken binnen de gratis limieten van GitHub Pages en Supabase.
+
+IN DEZE VERSIE
+- Getallen splitsen, optellen en aftrekken
+- Instelbaar maximum: 5, 10, 15, 20, 50 of eigen getal van 2 t/m 100
+- Sterren en lokale vooruitgang
+- Ouderhoek met e-mailaanmelding via een magic link
+- Online ouderdashboard met aantallen, juist-percentage, resultaten per onderdeel en recente rondes
+- Dezelfde ouder kan op gsm en tablet aanmelden en de online gegevens bekijken
+- Offline PWA-cache voor de rekenoefeningen na de eerste online opening
+
+BELANGRIJK: VOOR DE ONLINE SYNCHRONISATIE IS EEN GRATIS SUPABASE-PROJECT NODIG.
+De appbestanden zijn klaar, maar de online database kan pas werken nadat jij een Supabase-project hebt aangemaakt en de projectgegevens hebt ingevuld.
+
+STAP 1 — MAAK EEN GRATIS SUPABASE-PROJECT
+1. Ga naar https://supabase.com/ en maak een account.
+2. Maak een nieuw project aan. Kies een projectnaam, sterk databasewachtwoord en regio in Europa.
+3. Wacht tot het project klaar is.
+4. Open in Supabase de SQL Editor.
+5. Open het bestand supabase_setup.sql uit deze map, kopieer de volledige inhoud en voer die uit in de SQL Editor. Hiermee wordt de tabel gemaakt en worden toegangsregels ingesteld.
+
+STAP 2 — HAAL DE VERBINDINGSGEGEVENS OP
+1. In Supabase open je Project Settings → API (of Connect/API Keys, afhankelijk van de interface).
+2. Kopieer de Project URL.
+3. Kopieer de anon/public key of publishable key.
+4. Gebruik NOOIT de service_role/secret key in de website.
+
+STAP 3 — ZET DE APP GRATIS ONLINE
+1. Maak een gratis account op https://github.com/
+2. Maak een nieuwe repository, bijvoorbeeld flos-rekenwereld.
+3. Upload alle bestanden uit deze map naar de hoofdmap van de repository.
+4. Open Settings → Pages.
+5. Kies Deploy from a branch, branch main en map /(root), en klik Save.
+6. GitHub toont daarna het webadres, bijvoorbeeld https://JOUWGITHUBNAAM.github.io/flos-rekenwereld/
+
+STAP 4 — VERBIND HET OUDERDASHBOARD
+1. Open de gepubliceerde app.
+2. Ga naar Ouderhoek → Ouderdashboard openen.
+3. Vul de Supabase Project URL en anon/public of publishable key in.
+4. Klik Verbinding opslaan.
+5. Vul je e-mailadres in en klik Stuur aanmeldlink.
+6. Open de e-mail en klik op de aanmeldlink. Mogelijk moet je in Supabase bij Authentication → URL Configuration het GitHub Pages-adres toevoegen als Site URL / Redirect URL.
+
+STAP 5 — GEBRUIK OP GSM EN TABLET
+Open dezelfde GitHub Pages-link op beide toestellen. Ga op beide toestellen naar Ouderhoek en meld aan met hetzelfde e-mailadres. Oefenresultaten worden online aan je ouderaccount gekoppeld.
+
+INSTALLEREN ALS APP
+- Android: open de link in Chrome → menu ⋮ → App installeren / Toevoegen aan startscherm.
+- iPhone/iPad: open de link in Safari → Deel → Zet op beginscherm.
+
+OVER PRIVACY EN OPSLAG
+- Er is geen naam, geboortedatum of account voor Flo nodig. De ouder logt in met e-mail.
+- De online database bevat alleen oefenresultaten, gekozen oefenmaximum en tijdstip.
+- Row Level Security zorgt ervoor dat een ouder alleen eigen resultaten kan lezen en toevoegen.
+- Lokale sterren/voortgang worden ook op het toestel bewaard; de online dashboardstatistieken tellen de rondes die tijdens aanmelden zijn afgerond.
+- Lokale opslag synchroniseert niet automatisch. Online oefenrondes worden wel gedeeld tussen toestellen.
+- Wis browsergegevens niet als je lokale voortgang wilt behouden.
+- Gratis abonnementen hebben limieten en voorwaarden die kunnen wijzigen. Controleer de actuele limieten van GitHub en Supabase.
+- Magic-link e-mailverzending kan bij Supabase afhankelijk zijn van de actuele e-mailinstellingen en limieten. Voor eigen gebruik is de standaardinstelling vaak voldoende; als de e-mail niet aankomt, controleer Authentication → Email en de URL-configuratie.
+
+BESTANDEN
+index.html — de app
+manifest.json — installatiemanifest
+sw.js — offline cache
+icon.svg — app-icoon
+supabase_setup.sql — SQL om de database veilig in te richten
